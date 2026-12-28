@@ -1,108 +1,131 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Instagram, Facebook, Twitter, Linkedin, Github } from 'lucide-react';
-import { navLinks, personalInfo } from '../data';
+import { personalInfo, navLinks } from '../data';
+import { Menu, X } from 'lucide-react';
 
 export const Navbar = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+
+      const sections = ['home', ...navLinks.map((link) => link.href.substring(1))];
+      const current = sections.find((section) => {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          return rect.top <= 160 && rect.bottom >= 160;
+        }
+        return false;
+      });
+      if (current) setActiveSection(current);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <nav
-      className="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-[1240px] z-50 bg-white/95 backdrop-blur-md rounded-full px-6 py-4 shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex items-center justify-between"
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-[#05070F]/88 backdrop-blur-md border-b border-white/[0.08] py-3.5'
+          : 'bg-transparent border-b border-transparent py-5'
+      }`}
     >
-      <a href="#home" className="text-xl md:text-2xl font-display font-bold text-gray-900 tracking-widest uppercase">
-        RAHAD HASSAN
-      </a>
+      <div className="max-w-[1280px] mx-auto px-6 flex items-center justify-between gap-8">
+        {/* Zone 1: Single-line brand wordmark */}
+        <a
+          href="#home"
+          className="font-display text-[17px] md:text-[18px] font-bold tracking-[-0.02em] text-[#F4F7FF] whitespace-nowrap shrink-0 hover:text-[#609DFB] transition-colors"
+        >
+          {personalInfo.name}
+        </a>
 
-      {/* Desktop Nav */}
-      <div className="hidden lg:flex items-center space-x-6">
-        {navLinks.map((link) => (
+        {/* Zone 2: 5 concise single-line nav links */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-7 lg:gap-8"
+        >
+          {navLinks.map((link) => {
+            const id = link.href.substring(1);
+            const isActive = activeSection === id;
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                className={`relative text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors py-1 ${
+                  isActive ? 'text-[#F4F7FF]' : 'text-[#9BA6C1] hover:text-[#F4F7FF]'
+                }`}
+              >
+                {link.name}
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-gradient-to-r from-[#609DFB] to-[#A14CFF] transition-transform duration-200 origin-left ${
+                    isActive ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Zone 3: 1 primary action */}
+        <div className="flex items-center gap-3 shrink-0">
           <a
-            key={link.name}
-            href={link.href}
-            className="text-[11px] font-bold text-gray-900 hover:text-primary transition-colors uppercase tracking-widest"
+            href="#contact"
+            className="hidden sm:inline-flex items-center justify-center btn-primary-luxury text-[13.5px] font-semibold px-5 py-2.5 rounded-xl whitespace-nowrap shrink-0 min-h-[40px]"
           >
-            {link.name}
+            Let's Work Together
           </a>
-        ))}
+
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/15 bg-[#0D1426]/80 text-[#F4F7FF] hover:border-[#609DFB]/50 transition-colors"
+            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMobileMenuOpen}
+          >
+            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
-      {/* Desktop Socials */}
-      <div className="hidden lg:flex items-center space-x-2">
-        {personalInfo.socials.instagram && (
-          <motion.a 
-            whileHover={{ scale: 1.2, rotate: 10 }}
-            href={personalInfo.socials.instagram} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full bg-[#1e293b] text-white flex items-center justify-center hover:bg-blue-600 transition-colors"
-          >
-            <Instagram size={14} />
-          </motion.a>
-        )}
-        {personalInfo.socials.facebook && (
-          <motion.a 
-            whileHover={{ scale: 1.2, rotate: -10 }}
-            href={personalInfo.socials.facebook} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full bg-[#1e293b] text-white flex items-center justify-center hover:bg-blue-600 transition-colors"
-          >
-            <Facebook size={14} />
-          </motion.a>
-        )}
-        {personalInfo.socials.twitter && (
-          <motion.a 
-            whileHover={{ scale: 1.2, rotate: 10 }}
-            href={personalInfo.socials.twitter} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full bg-[#1e293b] text-white flex items-center justify-center hover:bg-blue-600 transition-colors"
-          >
-            <Twitter size={14} />
-          </motion.a>
-        )}
-        {personalInfo.socials.linkedin && (
-          <motion.a 
-            whileHover={{ scale: 1.2, rotate: -10 }}
-            href={personalInfo.socials.linkedin} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full bg-[#1e293b] text-white flex items-center justify-center hover:bg-blue-600 transition-colors"
-          >
-            <Linkedin size={14} />
-          </motion.a>
-        )}
-        {personalInfo.socials.github && (
-          <motion.a 
-            whileHover={{ scale: 1.2, rotate: 10 }}
-            href={personalInfo.socials.github} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full bg-[#1e293b] text-white flex items-center justify-center hover:bg-blue-600 transition-colors"
-          >
-            <Github size={14} />
-          </motion.a>
-        )}
-      </div>
-
-      {/* Mobile Toggle */}
-      <button
-        className="lg:hidden text-gray-900"
-        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-      >
-        {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
-
-      {/* Mobile Menu */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0, y: -20 }}
-            animate={{ opacity: 1, height: 'auto', y: 0 }}
-            exit={{ opacity: 0, height: 0, y: -20 }}
-            className="absolute top-full left-0 right-0 mt-4 bg-white/95 backdrop-blur-md border border-gray-100 rounded-3xl overflow-hidden shadow-xl lg:hidden"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden border-b border-white/10 bg-[#070B16]/98 px-6 pt-4 pb-6"
           >
-            <div className="px-6 py-4 flex flex-col space-y-4">
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-sm font-bold tracking-widest text-gray-900 hover:text-primary uppercase"
+                  className="py-3 text-[15px] font-medium text-[#E2E8F8] border-b border-white/[0.06] hover:text-[#609DFB] transition-colors"
                 >
                   {link.name}
                 </a>
               ))}
-            </div>
+              <a
+                href="#contact"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="mt-4 inline-flex items-center justify-center btn-primary-luxury text-[14px] font-semibold px-5 py-3 rounded-xl min-h-[44px]"
+              >
+                Let's Work Together
+              </a>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </header>
   );
 };

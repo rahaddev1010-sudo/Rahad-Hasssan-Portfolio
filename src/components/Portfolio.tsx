@@ -1,184 +1,337 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { projects } from '../data';
-import { ArrowUpRight } from 'lucide-react';
-import { TypingHeading } from './TypingHeading';
+import { ExternalLink, Eye, X, ChevronDown, ChevronUp, Globe } from 'lucide-react';
+import { projects, type ProjectItem } from '../data';
+import { TiltCard } from './TiltCard';
 
-const tabs = ['All', 'WordPress', 'Elementor', 'WooCommerce'];
+type FilterCategory = 'All' | 'WordPress' | 'Elementor' | 'WooCommerce';
 
-export const Portfolio = () => {
-  const [activeTab, setActiveTab] = useState('All');
-  const [visibleCount, setVisibleCount] = useState(6);
+const filters: FilterCategory[] = ['All', 'WordPress', 'Elementor', 'WooCommerce'];
 
-  const filteredProjects = projects.filter(project => 
-    activeTab === 'All' ? true : project.tag.toLowerCase().includes(activeTab.toLowerCase())
-  );
+const accentGradients: Record<NonNullable<ProjectItem['accent']>, string> = {
+  blue: 'from-[#0D1E42] via-[#0B162E] to-[#080E1E]',
+  violet: 'from-[#1C123E] via-[#10132E] to-[#080C1C]',
+  cyan: 'from-[#0B2239] via-[#0B162B] to-[#070D1B]',
+  indigo: 'from-[#121840] via-[#0D132B] to-[#070B18]',
+};
 
-  const visibleProjects = filteredProjects.slice(0, visibleCount);
+const accentDotColors: Record<NonNullable<ProjectItem['accent']>, string> = {
+  blue: '#609DFB',
+  violet: '#A14CFF',
+  cyan: '#38BDF8',
+  indigo: '#818CF8',
+};
 
-  const handleLoadMore = () => {
-    setVisibleCount(prev => prev + 6);
-  };
+const BrowserPreview = ({ project }: { project: ProjectItem }) => {
+  const accent = project.accent ?? 'blue';
+  const dot = accentDotColors[accent];
 
   return (
-    <section id="work" className="section-padding bg-[#F8FAFC]">
-      <div className="max-w-[1240px] mx-auto px-6">
-        
-        {/* Header Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-12 gap-6">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false }}
-          >
-            <span className="inline-block px-4 py-1.5 rounded-full border border-gray-200 text-gray-600 font-bold text-[11px] tracking-[0.2em] uppercase mb-6 shadow-sm bg-white">
-              PORTFOLIO
-            </span>
-            <TypingHeading 
-              text="Featured Client Work"
-              className="text-[32px] md:text-[40px] font-bold text-gray-900 leading-[1.2]"
-            />
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false }}
-            className="flex flex-wrap gap-1.5 p-1.5 bg-sky-50/60 rounded-full border border-sky-100"
-          >
-            {tabs.map(tab => (
-              <button
-                key={tab}
-                onClick={() => {
-                  setActiveTab(tab);
-                  setVisibleCount(6);
-                }}
-                className={`px-6 py-2.5 rounded-full text-[13px] font-bold transition-all duration-300 ${
-                  activeTab === tab
-                    ? 'bg-gradient-to-r from-[#60A5FA] via-indigo-500 to-purple-500 text-white shadow-[0_4px_12px_rgb(96,165,250,0.3)]'
-                    : 'text-gray-500 hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-[#60A5FA] hover:to-purple-500 hover:bg-white/50'
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
-          </motion.div>
+    <div className="rounded-t-[16px] overflow-hidden border-b border-white/[0.08] bg-[#080E1C]">
+      {/* Browser top bar */}
+      <div className="flex items-center gap-3 px-4 py-2.5 bg-[#0B1224] border-b border-white/[0.06]">
+        <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+          <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+          <span className="w-2.5 h-2.5 rounded-full bg-white/12" />
+          <span className="w-2.5 h-2.5 rounded-full bg-white/10" />
         </div>
+        <div className="flex-1 min-w-0 px-3 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-mono-num text-[#7E8AA6] truncate text-center">
+          {project.domain}
+        </div>
+        <Globe className="w-3.5 h-3.5 text-[#566482] shrink-0" aria-hidden="true" />
+      </div>
 
-        {/* Projects Grid */}
-        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-          <AnimatePresence mode="popLayout">
-            {visibleProjects.map((project, index) => (
-              <motion.div
-                layout
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
-                key={project.title}
-                className="group relative flex flex-col"
-              >
-                {/* Premium Mockup Container */}
-                <a href={project.link} target="_blank" rel="noopener noreferrer" className="relative block aspect-[4/3] sm:aspect-[16/11] mb-6 group-hover:-translate-y-2 transition-all duration-500 rounded-[24px] overflow-hidden bg-gradient-to-br from-[#F8FAFC] to-[#F1F5F9] shadow-[0_10px_40px_rgb(0,0,0,0.06)] border border-white/60">
-                  {/* Background Blur Shapes */}
-                  <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-                     <div className="absolute top-0 right-0 w-64 h-64 bg-blue-100/40 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-blue-200/40 transition-colors duration-700"></div>
-                     <div className="absolute bottom-0 left-0 w-48 h-48 bg-indigo-100/40 rounded-full blur-3xl translate-y-1/4 -translate-x-1/4 group-hover:bg-purple-200/40 transition-colors duration-700"></div>
-                  </div>
+      {/* Viewport */}
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#090F20]">
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={`${project.title} website preview`}
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+        ) : (
+          /* Clean bespoke typographic + architectural wireframe preview for archive projects */
+          <div
+            className={`w-full h-full bg-gradient-to-br ${accentGradients[accent]} p-6 flex flex-col justify-between relative overflow-hidden`}
+          >
+            <div
+              aria-hidden="true"
+              className="absolute -right-12 -top-12 w-44 h-44 rounded-full blur-3xl opacity-35"
+              style={{ background: dot }}
+            />
+            <div className="relative z-10 flex items-center justify-between">
+              <div className="h-2.5 w-16 rounded-full bg-white/25" />
+              <div className="flex items-center gap-2">
+                <div className="h-2 w-8 rounded-full bg-white/12" />
+                <div className="h-2 w-8 rounded-full bg-white/12" />
+                <div className="h-4 w-12 rounded-md" style={{ background: `${dot}55` }} />
+              </div>
+            </div>
 
-                  {/* MacBook Mockup */}
-                  <div className="absolute left-[8%] top-[10%] right-[8%] bottom-[15%] z-10 flex flex-col items-center group-hover:scale-[1.02] transition-transform duration-700">
-                    {/* Screen */}
-                    <div className="w-full flex-1 bg-[#1A1A1A] rounded-t-xl sm:rounded-t-2xl p-1.5 sm:p-2 shadow-2xl relative border border-gray-800/50">
-                       {/* Camera dot */}
-                       <div className="absolute top-1 sm:top-1.5 left-1/2 -translate-x-1/2 w-1 h-1 sm:w-1.5 sm:h-1.5 bg-gray-800 rounded-full"></div>
-                       <div className="w-full h-full bg-white rounded-t-md sm:rounded-t-lg overflow-hidden relative">
-                         <img src={project.image} alt={project.title} className="w-full h-full object-cover object-top" />
-                       </div>
-                    </div>
-                    {/* Keyboard Base */}
-                    <div className="w-[115%] h-3 sm:h-4 bg-gradient-to-b from-[#E2E8F0] to-[#CBD5E1] rounded-b-xl sm:rounded-b-2xl relative shadow-[0_10px_20px_rgb(0,0,0,0.15)] flex justify-center border-t border-white/50">
-                      {/* Trackpad notch */}
-                      <div className="w-1/4 h-1 sm:h-1.5 bg-[#94A3B8]/50 rounded-b-md shadow-inner"></div>
-                    </div>
-                  </div>
+            <div className="relative z-10 my-auto py-4">
+              <p className="text-[11px] font-medium text-[#A9C6FF] mb-2">{project.tag}</p>
+              <p className="font-display font-bold text-[19px] leading-tight text-[#F4F7FF] max-w-[20ch]">
+                {project.title}
+              </p>
+              <div className="mt-3 flex flex-col gap-1.5">
+                <div className="h-2 w-3/4 rounded-full bg-white/15" />
+                <div className="h-2 w-1/2 rounded-full bg-white/10" />
+              </div>
+            </div>
 
-                  {/* iPhone Mockup (Bottom Left) */}
-                  <div className="absolute left-[6%] bottom-[6%] w-[24%] aspect-[1/2.1] z-20 bg-[#1A1A1A] rounded-[16px] sm:rounded-[24px] p-1 sm:p-1.5 shadow-[0_15px_35px_rgb(0,0,0,0.25)] border border-gray-700/50 group-hover:scale-[1.08] group-hover:-translate-y-2 group-hover:rotate-[-2deg] transition-all duration-500 ease-out">
-                    <div className="w-full h-full bg-white rounded-[12px] sm:rounded-[20px] overflow-hidden relative border border-black/20">
-                      {/* Notch */}
-                      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[55%] h-3 sm:h-4 bg-[#1A1A1A] rounded-b-xl sm:rounded-b-2xl z-10"></div>
-                      <img src={project.image} alt={project.title} className="w-full h-full object-cover object-left-top" />
-                    </div>
-                  </div>
-
-                  {/* Floating Tech Badge (Top Left) */}
-                  <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-20 pointer-events-none opacity-0 group-hover:opacity-100 group-hover:translate-y-0 translate-y-4 transition-all duration-500 delay-100">
-                     <span className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-white/95 backdrop-blur-md text-gray-900 text-[10px] sm:text-xs font-bold rounded-xl shadow-[0_8px_16px_rgb(0,0,0,0.08)] border border-white">
-                        <span className="w-2 h-2 rounded-full bg-blue-600 shadow-[0_0_8px_rgb(96,165,250,0.6)]"></span>
-                        {project.tag}
-                     </span>
-                  </div>
-
-                  {/* Floating Analytics Badge (Right Side) */}
-                  <div className="absolute top-1/4 -right-2 z-20 pointer-events-none hidden sm:flex flex-col gap-2">
-                     <div className="px-3 py-2 bg-white/90 backdrop-blur-md rounded-xl shadow-[0_8px_20px_rgb(0,0,0,0.08)] border border-white/60 flex items-center gap-2 transform translate-x-10 opacity-0 group-hover:-translate-x-6 group-hover:opacity-100 transition-all duration-500 delay-150">
-                        <div className="w-7 h-7 rounded-full bg-indigo-50 text-indigo-500 flex items-center justify-center">
-                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                        </div>
-                        <div className="flex flex-col pr-2">
-                           <span className="text-[11px] font-bold text-gray-900 leading-tight">Premium</span>
-                           <span className="text-[9px] font-medium text-gray-500">Quality</span>
-                        </div>
-                     </div>
-                  </div>
-                </a>
-                
-                {/* Content & Action */}
-                <div className="flex justify-between items-start gap-4 px-2">
-                  <div className="flex-1">
-                    <h3 className="text-[20px] font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
-                      <a href={project.link} target="_blank" rel="noopener noreferrer">
-                        {project.title}
-                      </a>
-                    </h3>
-                    <p className="text-gray-500 text-[14px] leading-relaxed line-clamp-2 pr-4">{project.description}</p>
-                  </div>
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-gradient-to-r from-[#60A5FA] via-indigo-500 to-purple-500 text-white flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:shadow-[0_8px_20px_rgb(96,165,250,0.4)] transition-all">
-                    <motion.div
-                      whileHover={{ x: 3, y: -3 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                    >
-                      <ArrowUpRight className="w-5 h-5" />
-                    </motion.div>
-                  </a>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-
-        {filteredProjects.length > 6 && (
-          <div className="flex justify-center mt-12">
-            {visibleCount < filteredProjects.length ? (
-              <button 
-                onClick={handleLoadMore}
-                className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-gradient-to-r from-[#60A5FA] via-indigo-500 to-purple-500 text-white font-bold text-[14px] hover:shadow-[0_8px_20px_rgb(96,165,250,0.3)] transition-all hover:-translate-y-1 hover:scale-105 duration-300"
-              >
-                Load More Projects
-              </button>
-            ) : (
-              <button 
-                onClick={() => setVisibleCount(6)}
-                className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-gradient-to-r from-[#60A5FA] via-indigo-500 to-purple-500 text-white font-bold text-[14px] hover:shadow-[0_8px_20px_rgb(96,165,250,0.3)] transition-all hover:-translate-y-1 hover:scale-105 duration-300"
-              >
-                Show Less
-              </button>
-            )}
+            <div className="relative z-10 grid grid-cols-3 gap-2">
+              <div className="h-10 rounded-lg bg-white/[0.04] border border-white/[0.08]" />
+              <div className="h-10 rounded-lg bg-white/[0.04] border border-white/[0.08]" />
+              <div className="h-10 rounded-lg bg-white/[0.04] border border-white/[0.08]" />
+            </div>
           </div>
         )}
       </div>
+    </div>
+  );
+};
+
+export const Portfolio = () => {
+  const [activeFilter, setActiveFilter] = useState<FilterCategory>('All');
+  const [showAll, setShowAll] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedProject]);
+
+  const filtered =
+    activeFilter === 'All'
+      ? projects
+      : projects.filter((p) => p.tag === activeFilter);
+
+  const visibleProjects = showAll ? filtered : filtered.slice(0, 6);
+
+  return (
+    <section
+      id="work"
+      className="relative py-20 md:py-28 bg-[#070B16]/40 border-t border-white/[0.06] overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full blur-[160px] opacity-15"
+        style={{ background: 'linear-gradient(90deg, #609DFB, #A14CFF)' }}
+      />
+
+      <div className="max-w-[1280px] mx-auto px-6 relative z-10">
+        {/* Header + Interactive Filter Controls */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-3 mb-4 text-[13px] font-medium text-[#A9C6FF]">
+              <span aria-hidden="true" className="w-8 h-px bg-gradient-to-r from-[#609DFB] to-[#A14CFF]" />
+              <span>Featured Projects</span>
+            </div>
+            <h2 className="font-display font-bold text-[clamp(2rem,3.4vw,2.9rem)] text-[#F4F7FF] leading-[1.12] tracking-[-0.025em]">
+              Selected Work &amp; Live Builds.
+            </h2>
+            <p className="text-[15.5px] leading-[1.65] text-[#9BA6C1] mt-3 max-w-[54ch]">
+              Real WordPress, Elementor, and WooCommerce websites delivered for agencies,
+              local service brands, consulting firms, and eCommerce stores.
+            </p>
+          </div>
+
+          {/* Interactive Filter Segmented Control */}
+          <div
+            role="group"
+            aria-label="Filter projects by platform"
+            className="inline-flex items-center gap-1 p-1.5 rounded-xl bg-[#0D1426] border border-white/[0.1] self-start lg:self-end overflow-x-auto max-w-full"
+          >
+            {filters.map((filter) => {
+              const active = activeFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  onClick={() => {
+                    setActiveFilter(filter);
+                    setShowAll(false);
+                  }}
+                  className={`px-4 py-2 rounded-lg text-[13.5px] font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer min-h-[40px] ${
+                    active
+                      ? 'bg-gradient-to-r from-[#4B8BF5] to-[#A14CFF] text-white shadow-sm'
+                      : 'text-[#9BA6C1] hover:text-[#F4F7FF]'
+                  }`}
+                >
+                  {filter}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Unified Projects Grid (6 initially, expandable via button below) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {visibleProjects.map((project, idx) => (
+            <motion.article
+              key={project.title}
+              layout
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.4, delay: Math.min(idx * 0.04, 0.24), ease: [0.16, 1, 0.3, 1] }}
+              className="group h-full"
+            >
+              <TiltCard
+                maxTilt={4}
+                glowColor={idx % 2 === 0 ? 'rgba(96, 157, 251, 0.15)' : 'rgba(161, 76, 255, 0.15)'}
+                className="glass-panel glass-panel-hover rounded-[20px] h-full flex flex-col justify-between"
+              >
+                <div className="flex flex-col h-full">
+                  <BrowserPreview project={project} />
+
+                  <div className="p-6 flex flex-col flex-1 justify-between">
+                    <div>
+                      {/* Quiet unboxed metadata */}
+                      <div className="flex items-center gap-2 text-[12px] font-medium text-[#7DAEFF] mb-2">
+                        <span>{project.tag}</span>
+                        <span aria-hidden="true" className="text-white/25">·</span>
+                        <span className="text-[#7E8AA6] truncate">{project.domain}</span>
+                      </div>
+
+                      <h3 className="font-display font-bold text-[19px] text-[#F4F7FF] leading-snug mb-2.5">
+                        {project.title}
+                      </h3>
+
+                      <p className="text-[14px] leading-[1.6] text-[#8E9AB8] mb-6">
+                        {project.description}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-3 pt-4 border-t border-white/[0.06]">
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-primary-luxury inline-flex items-center justify-center gap-2 text-[13px] font-semibold px-4 py-2.5 rounded-lg whitespace-nowrap shrink-0 min-h-[40px] flex-1"
+                      >
+                        <span>Live Website</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="btn-secondary-luxury inline-flex items-center justify-center gap-1.5 text-[13px] font-semibold px-4 py-2.5 rounded-lg whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer"
+                      >
+                        <Eye className="w-3.5 h-3.5 text-[#A9C6FF]" />
+                        <span>View Project</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </TiltCard>
+            </motion.article>
+          ))}
+        </div>
+
+        {/* Toggle Button Below Grid */}
+        {filtered.length > 6 && (
+          <div className="mt-12 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="btn-secondary-luxury inline-flex items-center gap-2.5 text-[14.5px] font-semibold px-7 py-3.5 rounded-xl min-h-[46px] cursor-pointer"
+            >
+              <span>
+                {showAll
+                  ? 'Show Less'
+                  : `View All ${filtered.length} Projects`}
+              </span>
+              {showAll ? (
+                <ChevronUp className="w-4 h-4 text-[#609DFB]" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-[#609DFB]" />
+              )}
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Accessible Project Detail Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setSelectedProject(null)}
+            className="fixed inset-0 z-50 bg-[#03050C]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-[780px] max-h-[90vh] overflow-y-auto rounded-[24px] glass-panel border border-white/[0.15]"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close project preview"
+                className="absolute top-3.5 right-3.5 z-20 w-10 h-10 rounded-full bg-[#090E1C]/90 border border-white/15 text-[#F4F7FF] hover:border-[#609DFB] flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              <BrowserPreview project={selectedProject} />
+
+              <div className="p-6 sm:p-8">
+                <div className="flex items-center gap-2 text-[12.5px] font-medium text-[#7DAEFF] mb-2">
+                  <span>{selectedProject.tag}</span>
+                  <span aria-hidden="true" className="text-white/25">·</span>
+                  <span className="text-[#9BA6C1]">{selectedProject.domain}</span>
+                </div>
+
+                <h3
+                  id="project-modal-title"
+                  className="font-display font-bold text-[24px] sm:text-[28px] text-[#F4F7FF] mb-3"
+                >
+                  {selectedProject.title}
+                </h3>
+
+                <p className="text-[15px] leading-[1.7] text-[#9BA6C1] mb-8 max-w-[60ch]">
+                  {selectedProject.description}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={selectedProject.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary-luxury inline-flex items-center gap-2 text-[14px] font-semibold px-6 py-3 rounded-xl min-h-[44px]"
+                  >
+                    <span>Visit Live Website</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(null)}
+                    className="btn-secondary-luxury inline-flex items-center gap-2 text-[14px] font-semibold px-5 py-3 rounded-xl min-h-[44px] cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

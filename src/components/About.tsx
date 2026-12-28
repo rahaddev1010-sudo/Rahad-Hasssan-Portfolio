@@ -1,149 +1,145 @@
 import { motion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import { personalInfo } from '../data';
-import { Trophy, Star, ArrowRight, CheckCircle2, Zap, Sparkles, ShieldCheck, Cpu } from 'lucide-react';
-import { TypingHeading } from './TypingHeading';
-import rahadUserImage from '../assets/images/rahad_clean_portrait.jpg';
+import rahadPortrait from '../assets/images/rahad_clean_portrait.jpg';
+import { TiltCard } from './TiltCard';
 
 export const About = () => {
-  const highlights = [
-    { icon: Zap, label: "90+ PageSpeed & Core Web Vitals" },
-    { icon: Sparkles, label: "Pixel-Perfect Figma to Elementor" },
-    { icon: CheckCircle2, label: "WooCommerce & Conversion Funnels" },
-    { icon: ShieldCheck, label: "Clean Code, SEO & Top Security" }
+  const pillars = [
+    {
+      label: "Practical Experience",
+      detail: "Building business sites, landing pages, and WooCommerce stores through agency and freelance collaborations."
+    },
+    {
+      label: "Problem-Solving Mindset",
+      detail: "Structuring dynamic layouts, custom fields, and integrations around how real teams update and use their sites."
+    },
+    {
+      label: "Attention to Detail",
+      detail: "Careful responsive spacing, typography balance, and thorough visual checks before launch."
+    },
+    {
+      label: "Quality Commitment",
+      detail: "Clean builds focused on clarity, maintainability, and dependable user experience."
+    }
   ];
 
   return (
-    <section id="about" className="py-14 md:py-18 relative bg-slate-50/70 overflow-hidden">
-      {/* SaaS Grid Background */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:28px_28px] pointer-events-none"></div>
-      
-      {/* Ambient Glows */}
-      <div className="absolute top-1/4 left-0 w-[500px] h-[500px] bg-blue-400/10 rounded-full blur-[130px] pointer-events-none animate-pulse-glow" />
-      <div className="absolute bottom-0 right-0 w-[550px] h-[550px] bg-purple-400/10 rounded-full blur-[140px] pointer-events-none animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
+    <section
+      id="about"
+      className="relative py-20 md:py-28 bg-[#070B16]/40 border-t border-white/[0.06] overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] rounded-full blur-[150px] opacity-20"
+        style={{ background: 'radial-gradient(circle, #609DFB, transparent 70%)' }}
+      />
 
-      <div className="max-w-[1240px] mx-auto px-6 relative z-10">
+      <div className="max-w-[1280px] mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
-          {/* Left Column: Pure Clean Circle Image with Animated Gradient Border (No Icons) */}
+          {/* Left: Clean Real Portrait framed in multi-layer 3D architectural depth */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-5 relative flex justify-center items-center py-4"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 flex justify-center relative"
           >
-            {/* Background Ambient Radial Glow */}
-            <div className="absolute w-[420px] h-[420px] bg-gradient-to-tr from-cyan-400/20 via-blue-500/20 to-purple-500/20 rounded-full blur-3xl pointer-events-none animate-pulse-glow"></div>
-
-            {/* CIRCULAR IMAGE CONTAINER WITH ANIMATED GRADIENT BORDER (PURE CLEAN IMAGE, NO ICONS/BADGES) */}
-            <div className="relative w-72 h-72 sm:w-84 sm:h-84 md:w-[410px] md:h-[410px] rounded-full flex items-center justify-center group">
-              
-              {/* Animated Gradient Border - Outer Glow */}
-              <div className="absolute -inset-3 rounded-full bg-[conic-gradient(from_0deg_at_50%_50%,#06B6D4,#3B82F6,#8B5CF6,#EC4899,#06B6D4)] animate-[spin_4s_linear_infinite] opacity-60 blur-xl group-hover:opacity-90 transition-opacity"></div>
-              
-              {/* Animated Gradient Border - Sharp Beam Line */}
-              <div className="absolute -inset-[5px] rounded-full bg-[conic-gradient(from_0deg_at_50%_50%,#06B6D4,#3B82F6,#8B5CF6,#EC4899,#3B82F6,#06B6D4)] animate-[spin_3.5s_linear_infinite]"></div>
-
-              {/* White Inner Spacer Ring */}
-              <div className="absolute -inset-[1px] rounded-full bg-white shadow-md"></div>
-
-              {/* Pure Clean Circle Image */}
-              <div className="relative w-full h-full rounded-full overflow-hidden bg-slate-900 shadow-[0_20px_50px_rgba(37,99,235,0.3)]">
-                <img 
-                  src={rahadUserImage} 
-                  alt={personalInfo.name} 
-                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+            {/* Floating offset 3D depth backplane */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:block absolute w-full max-w-[390px] h-[94%] rounded-[30px] border border-[#609DFB]/25 bg-gradient-to-br from-[#609DFB]/10 to-[#A14CFF]/10 translate-x-4 translate-y-4 pointer-events-none"
+            />
+            <TiltCard maxTilt={7} className="relative z-10 w-full max-w-[390px] rounded-[30px] glass-panel p-4">
+              <div className="relative rounded-[22px] overflow-hidden aspect-[4/4.3] bg-[#0B1224] depth-pop-sm">
+                <img
+                  src={rahadPortrait}
+                  alt={personalInfo.name}
                   referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-top"
                 />
+                {/* Subtle measured contrast scrim along bottom edge */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#060A15]/90 via-[#060A15]/30 to-transparent"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between depth-pop">
+                  <div>
+                    <p className="font-display font-bold text-[17px] text-[#F4F7FF] leading-tight">
+                      {personalInfo.name}
+                    </p>
+                    <p className="text-[12.5px] text-[#9BA6C1] mt-0.5">
+                      WordPress &amp; Elementor Developer
+                    </p>
+                  </div>
+                  <span className="font-mono-num text-[11px] text-[#609DFB]">Remote</span>
+                </div>
               </div>
-            </div>
+            </TiltCard>
           </motion.div>
 
-          {/* Right Column: Bio & Content */}
-          <div className="lg:col-span-7">
-            <motion.div
-               initial={{ opacity: 0, y: 20 }}
-               whileInView={{ opacity: 1, y: 0 }}
-               viewport={{ once: false, amount: 0.2 }}
-               className="flex items-center gap-4 mb-6"
-            >
-               <div className="h-[2px] w-12 bg-blue-600 rounded-full"></div>
-               <span className="text-blue-600 font-bold text-[12px] tracking-[0.25em] uppercase">
-                 About Me & My Mission
-               </span>
-            </motion.div>
-            
-            <TypingHeading 
-              text="AI-Powered WordPress & Elementor Expert"
-              className="text-[34px] md:text-[44px] lg:text-[48px] font-black text-slate-900 leading-[1.15] mb-6 tracking-tight"
-            />
-            
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ delay: 0.15 }}
-              className="space-y-4 text-[16px] md:text-[18px] text-slate-600 leading-[1.7] mb-8"
-            >
-               <p>
-                 I help businesses, digital agencies, and ambitious founders build custom, ultra-fast WordPress websites that combine stunning visual aesthetics with seamless customer conversions.
-               </p>
-               <p className="text-[15px] md:text-[16px] text-slate-500">
-                 With over 3 years of hands-on experience in Elementor Pro, WooCommerce architecture, and AI-driven workflow automations, I transform design concepts into pixel-perfect, secure, and SEO-optimized digital engines.
-               </p>
-            </motion.div>
+          {/* Right: Editorial Bio & Principles */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7"
+          >
+            <div className="flex items-center gap-3 mb-5 text-[13px] font-medium text-[#A9C6FF]">
+              <span aria-hidden="true" className="w-8 h-px bg-gradient-to-r from-[#609DFB] to-[#A14CFF]" />
+              <span>About Me</span>
+            </div>
 
-            {/* Highlights Grid */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ delay: 0.25 }}
-              className="grid sm:grid-cols-2 gap-3.5 mb-10"
-            >
-              {highlights.map((item, index) => {
-                const IconComponent = item.icon;
-                return (
-                  <div 
-                    key={index}
-                    className="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:border-blue-400 hover:shadow-md transition-all duration-300 group"
-                  >
-                    <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
-                      <IconComponent className="w-4 h-4" />
-                    </div>
-                    <span className="text-slate-800 font-semibold text-[14px]">
-                      {item.label}
-                    </span>
-                  </div>
-                );
-              })}
-            </motion.div>
+            <h2 className="font-display font-bold text-[clamp(2rem,3.4vw,3rem)] text-[#F4F7FF] leading-[1.12] tracking-[-0.025em] mb-6">
+              More Than a Website Developer.
+            </h2>
 
-            {/* Action Buttons */}
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.2 }}
-                transition={{ delay: 0.35 }}
-                className="flex flex-wrap items-center gap-4"
-            >
-              <a 
-                href="#contact" 
-                className="group inline-flex items-center justify-center gap-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white font-bold px-8 py-4 rounded-full shadow-[0_10px_25px_rgba(59,130,246,0.35)] hover:shadow-[0_15px_35px_rgba(99,102,241,0.45)] hover:scale-[1.02] transition-all duration-300 text-[15px]"
+            <div className="space-y-4 text-[15.5px] md:text-[16.5px] leading-[1.75] text-[#9BA6C1] max-w-[62ch] mb-10">
+              <p>
+                I'm Rahad Hassan, a dedicated WordPress developer specializing in Elementor,
+                WooCommerce, responsive web design, and modern business website solutions.
+                My goal isn't just to publish pages — it's to build digital foundations that
+                present your brand with confidence and support measurable inquiries.
+              </p>
+              <p>
+                Through hands-on agency and client work, I pair clean visual structure with
+                thoughtful technical setup — from custom fields and reusable templates to
+                mobile-first responsiveness and AI-assisted workflow implementation — so
+                your website stays fast, flexible, and effortless to manage.
+              </p>
+            </div>
+
+            {/* Clean hairline-divided grid (no nested cards-within-cards) */}
+            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-6 pt-6 border-t border-white/[0.08] mb-10">
+              {pillars.map((item) => (
+                <div key={item.label}>
+                  <h3 className="font-display font-semibold text-[15.5px] text-[#F4F7FF] mb-1.5">
+                    {item.label}
+                  </h3>
+                  <p className="text-[14px] leading-[1.6] text-[#8E9AB8]">
+                    {item.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                href="#contact"
+                className="btn-primary-luxury inline-flex items-center gap-2.5 text-[14.5px] font-semibold px-6 py-3.5 rounded-xl min-h-[46px]"
               >
-                <span>Let's Discuss Your Project</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <span>Start a Conversation</span>
+                <ArrowRight className="w-4 h-4" />
               </a>
-
-              <a 
-                href="#work" 
-                className="inline-flex items-center justify-center gap-2 bg-white text-slate-800 font-bold px-7 py-4 rounded-full border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-all text-[15px] shadow-sm"
+              <a
+                href="#work"
+                className="btn-secondary-luxury inline-flex items-center gap-2 text-[14.5px] font-semibold px-6 py-3.5 rounded-xl min-h-[46px]"
               >
-                <span>View Portfolio</span>
+                <span>View Selected Work</span>
               </a>
-            </motion.div>
-          </div>
-
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

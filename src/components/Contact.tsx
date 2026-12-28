@@ -1,302 +1,315 @@
 import { useState, FormEvent } from 'react';
 import { motion } from 'motion/react';
+import { Mail, Phone, MapPin, MessageCircle, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
 import { personalInfo } from '../data';
-import { Mail, Phone, MapPin, Send, ArrowRight, CheckCircle2, MessageCircle, Clock, ShieldCheck, Sparkles } from 'lucide-react';
-import { TypingHeading } from './TypingHeading';
+import { TiltCard } from './TiltCard';
+
+const serviceOptions = [
+  'WordPress Development',
+  'Elementor Design',
+  'WooCommerce Store',
+  'Landing Page',
+  'Speed Optimization',
+  'Website Redesign',
+];
 
 export const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [selectedService, setSelectedService] = useState('WordPress & Elementor');
-
-  const services = [
-    'WordPress & Elementor',
-    'WooCommerce Store',
-    'Speed & SEO Boost',
-    'Figma to WP',
-    'AI Automations'
-  ];
+  const [submitState, setSubmitState] = useState<'idle' | 'success' | 'error'>('idle');
+  const [selectedService, setSelectedService] = useState(serviceOptions[0]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitState('idle');
     const form = e.currentTarget;
     const data = new FormData(form);
     data.append('service_requested', selectedService);
-    
+
     try {
-      const response = await fetch("https://formspree.io/f/mwvdzavg", {
-        method: "POST",
+      const response = await fetch('https://formspree.io/f/mwvdzavg', {
+        method: 'POST',
         body: data,
         headers: {
-          Accept: "application/json",
+          Accept: 'application/json',
         },
       });
-      
+
       if (response.ok) {
-        setIsSubmitted(true);
+        setSubmitState('success');
         form.reset();
-        setTimeout(() => setIsSubmitted(false), 6000);
+        setTimeout(() => setSubmitState('idle'), 7000);
+      } else {
+        setSubmitState('error');
       }
-    } catch (error) {
-      console.error(error);
+    } catch {
+      setSubmitState('error');
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const whatsappMessage = encodeURIComponent("Hello Rahad, I reviewed your portfolio and would like to discuss a project.");
-  const whatsappUrl = `https://wa.me/8801350021488?text=${whatsappMessage}`;
+  const whatsappUrl = `https://wa.me/${personalInfo.whatsappNumber}?text=${encodeURIComponent(
+    'Hello Rahad, I reviewed your portfolio and would like to discuss a project.'
+  )}`;
 
   return (
-    <section id="contact" className="py-14 md:py-18 bg-gradient-to-b from-white via-slate-50 to-blue-50/40 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-[550px] h-[550px] bg-blue-200/25 blur-[120px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-[550px] h-[550px] bg-purple-200/25 blur-[120px] rounded-full -translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:28px_28px] pointer-events-none"></div>
+    <section
+      id="contact"
+      className="relative py-20 md:py-28 bg-[#05070F]/35 border-t border-white/[0.06] overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 w-[520px] h-[520px] rounded-full blur-[160px] opacity-18"
+        style={{ background: 'radial-gradient(circle, #609DFB, transparent 70%)' }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 right-0 w-[520px] h-[520px] rounded-full blur-[160px] opacity-16"
+        style={{ background: 'radial-gradient(circle, #A14CFF, transparent 70%)' }}
+      />
 
-      <div className="max-w-[1240px] mx-auto px-6 relative z-10">
-        
-
-        {/* Contact Grid */}
+      <div className="max-w-[1280px] mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
-          {/* Left Column: Direct Info */}
+          {/* Left Info Column */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
             className="lg:col-span-5"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-200 bg-white text-blue-600 font-bold text-[11px] tracking-[0.2em] uppercase mb-6 shadow-sm">
-              <Sparkles className="w-3 h-3 text-blue-500" />
-              <span>LET'S TALK BUSINESS</span>
+            <div className="flex items-center gap-3 mb-4 text-[13px] font-medium text-[#A9C6FF]">
+              <span aria-hidden="true" className="w-8 h-px bg-gradient-to-r from-[#609DFB] to-[#A14CFF]" />
+              <span>Contact</span>
             </div>
 
-            <TypingHeading 
-              parts={[
-                { text: "Let's create something\n" },
-                { text: "extraordinary.", className: "text-blue-600" }
-              ]}
-              className="text-[34px] sm:text-[40px] md:text-[46px] font-black text-slate-900 leading-[1.2] mb-6 tracking-tight"
-            />
+            <h2 className="font-display font-bold text-[clamp(2.1rem,3.6vw,3rem)] text-[#F4F7FF] leading-[1.12] tracking-[-0.025em] mb-5">
+              Let's create something
+              <br />
+              <span className="text-gradient-accent">extraordinary.</span>
+            </h2>
 
-            <p className="text-[16px] md:text-[17px] text-slate-600 mb-8 leading-relaxed">
-              Whether you need a brand-new custom WordPress site, an Elementor redesign, or high-performance WooCommerce funnel, I'm here to bring your vision to life.
+            <p className="text-[15.5px] leading-[1.7] text-[#9BA6C1] mb-10 max-w-[44ch]">
+              Whether you need a custom WordPress website, an Elementor redesign, or a
+              WooCommerce store, send a short brief and I'll respond clearly with next steps.
             </p>
 
-            {/* Quick Guarantees */}
-            <div className="space-y-3 mb-10 p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-              <div className="flex items-center gap-3 text-[14px] text-slate-700 font-semibold">
-                <Clock className="w-4 h-4 text-blue-600 shrink-0" />
-                <span>Initial Response within 2 hours</span>
-              </div>
-              <div className="flex items-center gap-3 text-[14px] text-slate-700 font-semibold">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>NDA & Complete Source Code Ownership</span>
-              </div>
-              <div className="flex items-center gap-3 text-[14px] text-slate-700 font-semibold">
-                <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0" />
-                <span>Post-launch support & training included</span>
-              </div>
-            </div>
-
-            {/* Contact Cards */}
+            {/* Clean 3D Contact Links */}
             <div className="space-y-4">
-              <a 
-                href={whatsappUrl} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="group flex items-center p-5 bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-emerald-300 hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <div className="w-13 h-13 bg-emerald-50 text-emerald-600 group-hover:bg-[#25D366] group-hover:text-white rounded-2xl flex items-center justify-center mr-5 shrink-0 transition-colors duration-300 shadow-sm">
-                  <MessageCircle className="w-6 h-6" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between">
-                    <h4 className="text-[12px] font-bold text-slate-400 uppercase tracking-wider">Fastest Reply</h4>
-                    <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">Online Now</span>
+              <TiltCard maxTilt={6} className="rounded-2xl glass-panel glass-panel-hover">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 p-4 rounded-2xl"
+                >
+                  <div className="depth-pop w-11 h-11 rounded-xl bg-[#609DFB]/12 border border-[#609DFB]/28 flex items-center justify-center text-[#609DFB] shrink-0">
+                    <MessageCircle className="w-5 h-5" />
                   </div>
-                  <span className="text-[16px] font-extrabold text-slate-900 group-hover:text-emerald-600 transition-colors block truncate">
-                    +880 1350-021488 (WhatsApp)
-                  </span>
-                </div>
-              </a>
+                  <div className="depth-pop-sm min-w-0">
+                    <p className="text-[12px] text-[#7E8AA6]">WhatsApp</p>
+                    <p className="text-[15px] font-semibold text-[#F4F7FF] truncate">
+                      {personalInfo.phone}
+                    </p>
+                  </div>
+                </a>
+              </TiltCard>
 
-              <a 
-                href={`mailto:${personalInfo.email}`} 
-                className="group flex items-center p-5 bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 hover:-translate-y-0.5 transition-all duration-300"
+              <TiltCard
+                maxTilt={6}
+                glowColor="rgba(161, 76, 255, 0.18)"
+                className="rounded-2xl glass-panel glass-panel-hover"
               >
-                <div className="w-13 h-13 bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white rounded-2xl flex items-center justify-center mr-5 shrink-0 transition-colors duration-300 shadow-sm">
-                  <Mail className="w-6 h-6" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h4 className="text-[12px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Email Inquiry</h4>
-                  <span className="text-[16px] font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors block truncate">
-                    {personalInfo.email}
-                  </span>
-                </div>
-              </a>
-              
-              <a 
-                href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`} 
-                className="group flex items-center p-5 bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-purple-300 hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <div className="w-13 h-13 bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white rounded-2xl flex items-center justify-center mr-5 shrink-0 transition-colors duration-300 shadow-sm">
-                  <Phone className="w-6 h-6" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h4 className="text-[12px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Direct Call</h4>
-                  <span className="text-[16px] font-extrabold text-slate-900 group-hover:text-purple-600 transition-colors block truncate">
-                    {personalInfo.phone}
-                  </span>
-                </div>
-              </a>
+                <a
+                  href={`mailto:${personalInfo.email}`}
+                  className="flex items-center gap-4 p-4 rounded-2xl"
+                >
+                  <div className="depth-pop w-11 h-11 rounded-xl bg-[#A14CFF]/12 border border-[#A14CFF]/28 flex items-center justify-center text-[#C693FF] shrink-0">
+                    <Mail className="w-5 h-5" />
+                  </div>
+                  <div className="depth-pop-sm min-w-0">
+                    <p className="text-[12px] text-[#7E8AA6]">Email</p>
+                    <p className="text-[15px] font-semibold text-[#F4F7FF] truncate">
+                      {personalInfo.email}
+                    </p>
+                  </div>
+                </a>
+              </TiltCard>
+
+              <TiltCard maxTilt={6} className="rounded-2xl glass-panel glass-panel-hover">
+                <a
+                  href={`tel:${personalInfo.phoneRaw}`}
+                  className="flex items-center gap-4 p-4 rounded-2xl"
+                >
+                  <div className="depth-pop w-11 h-11 rounded-xl bg-white/[0.06] border border-white/[0.14] flex items-center justify-center text-[#CFD8EC] shrink-0">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                  <div className="depth-pop-sm min-w-0">
+                    <p className="text-[12px] text-[#7E8AA6]">Direct Phone</p>
+                    <p className="text-[15px] font-semibold text-[#F4F7FF] truncate">
+                      {personalInfo.phone}
+                    </p>
+                  </div>
+                </a>
+              </TiltCard>
+
+              <div className="flex items-center gap-3 pt-2 px-1 text-[13.5px] text-[#8E9AB8]">
+                <MapPin className="w-4 h-4 text-[#609DFB] shrink-0" />
+                <span>{personalInfo.location}</span>
+              </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Interactive Form */}
+          {/* Right 3D Form Column */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7 bg-white rounded-[36px] p-8 md:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.06)] border border-slate-200/80 relative overflow-hidden"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+            className="lg:col-span-7"
           >
-            {/* Ambient Corner Glow */}
-            <div className="absolute top-0 right-0 w-72 h-72 bg-gradient-to-br from-blue-100/50 to-purple-100/50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+            <TiltCard
+              maxTilt={2.5}
+              glowColor="rgba(96, 157, 251, 0.14)"
+              className="glass-panel rounded-[26px] p-6 sm:p-9 md:p-11"
+            >
+            <h3 className="depth-pop-sm font-display font-bold text-[24px] text-[#F4F7FF] mb-1.5">
+              Start a Project
+            </h3>
+            <p className="text-[14.5px] text-[#8E9AB8] mb-7">
+              Tell me a bit about your website goals, preferred features, and target timeline.
+            </p>
 
-            <div className="mb-8 relative z-10">
-              <h3 className="text-[26px] md:text-[30px] font-black text-slate-900 mb-2 tracking-tight">
-                Send a Message
-              </h3>
-              <p className="text-slate-500 text-[15px]">
-                Fill out the details below and I'll get back to you with a free consultation and project estimate.
+            {/* Interactive Service Selector Buttons */}
+            <div className="mb-7">
+              <p className="text-[12.5px] font-semibold text-[#9BA6C1] mb-3">
+                Service needed
               </p>
-            </div>
-
-            {/* Service selector pills */}
-            <div className="mb-8 relative z-10">
-              <label className="text-[13px] font-bold text-slate-700 uppercase tracking-wider block mb-3">
-                Select Service You Need:
-              </label>
               <div className="flex flex-wrap gap-2">
-                {services.map((srv) => (
-                  <button
-                    key={srv}
-                    type="button"
-                    onClick={() => setSelectedService(srv)}
-                    className={`px-3.5 py-2 rounded-xl text-[13px] font-bold transition-all duration-200 ${
-                      selectedService === srv
-                        ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25 scale-[1.02]'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
-                    }`}
-                  >
-                    {srv}
-                  </button>
-                ))}
+                {serviceOptions.map((srv) => {
+                  const active = selectedService === srv;
+                  return (
+                    <button
+                      key={srv}
+                      type="button"
+                      onClick={() => setSelectedService(srv)}
+                      className={`px-3.5 py-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer min-h-[38px] border ${
+                        active
+                          ? 'bg-[#609DFB]/18 border-[#609DFB]/60 text-[#F4F7FF]'
+                          : 'bg-white/[0.03] border-white/[0.1] text-[#9BA6C1] hover:text-[#F4F7FF] hover:border-white/[0.22]'
+                      }`}
+                    >
+                      {srv}
+                    </button>
+                  );
+                })}
               </div>
             </div>
-            
-            <form className="space-y-5 relative z-10" onSubmit={handleSubmit}>
-              {isSubmitted && (
-                <motion.div 
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="bg-emerald-50 text-emerald-800 p-4 rounded-2xl flex items-center gap-3 border border-emerald-200 shadow-sm"
+
+            <form onSubmit={handleSubmit} className="space-y-5">
+              {submitState === 'success' && (
+                <div
+                  role="status"
+                  className="flex items-start gap-3 p-4 rounded-xl bg-emerald-500/12 border border-emerald-400/30 text-emerald-200 text-[14px]"
                 >
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-                  <p className="text-[14px] font-bold">
-                    Thank you! Your message has been received. I'll get back to you shortly.
-                  </p>
-                </motion.div>
+                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>
+                    Thank you. Your message has been sent and I will get back to you shortly.
+                  </span>
+                </div>
               )}
 
-              <div className="grid md:grid-cols-2 gap-5">
-                <div className="space-y-1.5">
-                  <label className="text-[12px] font-bold text-slate-600 uppercase tracking-wider ml-1">
-                    Your Name *
-                  </label>
-                  <input 
-                    type="text" 
+              {submitState === 'error' && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-3 p-4 rounded-xl bg-rose-500/12 border border-rose-400/30 text-rose-200 text-[14px]"
+                >
+                  <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+                  <span>
+                    Could not send your message right now. Please try email or WhatsApp directly.
+                  </span>
+                </div>
+              )}
+
+              <div className="grid sm:grid-cols-2 gap-5">
+                <label className="block">
+                  <span className="text-[12.5px] font-medium text-[#9BA6C1] block mb-2">
+                    Your name *
+                  </span>
+                  <input
+                    type="text"
                     name="name"
-                    required 
-                    className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900 font-medium placeholder-slate-400 text-[15px]"
-                    placeholder="e.g. John Smith"
+                    required
+                    placeholder="John Smith"
+                    className="w-full px-4 py-3 rounded-xl bg-[#070C1A] border border-white/[0.12] text-[#F4F7FF] placeholder-[#586580] text-[14.5px] focus:border-[#609DFB] focus:outline-none transition-colors"
                   />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-[12px] font-bold text-slate-600 uppercase tracking-wider ml-1">
-                    Email Address *
-                  </label>
-                  <input 
-                    type="email" 
-                    name="email"
-                    required 
-                    className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900 font-medium placeholder-slate-400 text-[15px]"
-                    placeholder="john@example.com"
-                  />
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-5">
-                <div className="space-y-1.5">
-                  <label className="text-[12px] font-bold text-slate-600 uppercase tracking-wider ml-1">
-                    Phone / WhatsApp
-                  </label>
-                  <input 
-                    type="tel" 
-                    name="phone"
-                    className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900 font-medium placeholder-slate-400 text-[15px]"
-                    placeholder="+1 (555) 000-0000"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-[12px] font-bold text-slate-600 uppercase tracking-wider ml-1">
-                    Project Subject *
-                  </label>
-                  <input 
-                    type="text" 
-                    name="subject"
-                    required 
-                    className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900 font-medium placeholder-slate-400 text-[15px]"
-                    placeholder="e.g. Redesign WordPress Website"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-[12px] font-bold text-slate-600 uppercase tracking-wider ml-1">
-                  Project Details & Goals *
                 </label>
-                <textarea 
+
+                <label className="block">
+                  <span className="text-[12.5px] font-medium text-[#9BA6C1] block mb-2">
+                    Email address *
+                  </span>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="john@company.com"
+                    className="w-full px-4 py-3 rounded-xl bg-[#070C1A] border border-white/[0.12] text-[#F4F7FF] placeholder-[#586580] text-[14.5px] focus:border-[#609DFB] focus:outline-none transition-colors"
+                  />
+                </label>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-5">
+                <label className="block">
+                  <span className="text-[12.5px] font-medium text-[#9BA6C1] block mb-2">
+                    Phone / WhatsApp
+                  </span>
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="+1 (555) 000-0000"
+                    className="w-full px-4 py-3 rounded-xl bg-[#070C1A] border border-white/[0.12] text-[#F4F7FF] placeholder-[#586580] text-[14.5px] focus:border-[#609DFB] focus:outline-none transition-colors"
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="text-[12.5px] font-medium text-[#9BA6C1] block mb-2">
+                    Project subject *
+                  </span>
+                  <input
+                    type="text"
+                    name="subject"
+                    required
+                    placeholder="New WordPress website"
+                    className="w-full px-4 py-3 rounded-xl bg-[#070C1A] border border-white/[0.12] text-[#F4F7FF] placeholder-[#586580] text-[14.5px] focus:border-[#609DFB] focus:outline-none transition-colors"
+                  />
+                </label>
+              </div>
+
+              <label className="block">
+                <span className="text-[12.5px] font-medium text-[#9BA6C1] block mb-2">
+                  Project details *
+                </span>
+                <textarea
                   name="message"
                   required
                   rows={4}
-                  className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900 font-medium placeholder-slate-400 text-[15px] resize-none"
-                  placeholder="Tell me about your site, desired features, timeline, and any reference links..."
-                ></textarea>
-              </div>
+                  placeholder="Share your goals, pages needed, reference websites, or timeline..."
+                  className="w-full px-4 py-3 rounded-xl bg-[#070C1A] border border-white/[0.12] text-[#F4F7FF] placeholder-[#586580] text-[14.5px] focus:border-[#609DFB] focus:outline-none transition-colors resize-none"
+                />
+              </label>
 
-              <button 
-                type="submit" 
+              <button
+                type="submit"
                 disabled={isSubmitting}
-                className="group w-full flex items-center justify-center gap-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white font-bold px-8 py-4.5 rounded-2xl shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-indigo-500/35 hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0 relative overflow-hidden"
+                className="btn-primary-luxury w-full inline-flex items-center justify-center gap-2.5 text-[15px] font-semibold px-7 py-4 rounded-xl min-h-[50px] disabled:opacity-65 disabled:cursor-not-allowed cursor-pointer"
               >
-                <span className="relative z-10 text-[16px]">
-                  {isSubmitting ? 'Transmitting Message...' : 'Send Message & Get Free Quote'}
-                </span>
-                {!isSubmitting && (
-                  <motion.div
-                    animate={{ x: [0, 4, 0] }}
-                    transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-                  >
-                    <ArrowRight className="w-5 h-5 relative z-10" />
-                  </motion.div>
-                )}
+                <span>{isSubmitting ? 'Sending Message...' : 'Send Message'}</span>
+                {!isSubmitting && <ArrowRight className="w-4 h-4" />}
               </button>
             </form>
+            </TiltCard>
           </motion.div>
         </div>
       </div>
